@@ -15,7 +15,7 @@
       "カスタマイズ：QRコード印字・店舗ロゴ名入れ無料"
     ],
     "customization_note": "ご注文後、メールにてQRコード画像と名入れしたいテキスト（またはロゴデータ）をお伺いします。",
-    "image": "PRODUCT001.jpg",
+    "image": "images/PRODUCT001.jpg",
     "stripe_link": "https://buy.stripe.com/test_placeholder_001",
     "tags": [
       "小ロット対応",
@@ -39,7 +39,7 @@
       "納期目安：デザイン確定後 約2〜3週間"
     ],
     "customization_note": "両面彫刻（OPEN / CLOSEの切り替え等）、屋外用の耐候塗装仕上げ、ご希望サイズへの変更も承ります。ご購入前のご相談はカスタムオーダーフォームよりお気軽にお問い合わせください。",
-    "image": "PRODUCT002.jpg",
+    "image": "images/PRODUCT002.jpg",
     "stripe_link": "https://buy.stripe.com/test_placeholder",
     "tags": [
       "オーダーメイド",
@@ -64,7 +64,7 @@
       "納期目安：デザイン確定後 約2〜3週間"
     ],
     "customization_note": "アクリル板に彫刻する文字（ファミリーネーム・記念日など）、誕生記録チップの刻印内容、チップの枚数やサイズ変更も承ります。ウェディングや退職祝いなど用途に合わせたアレンジもお気軽にご相談ください。",
-    "image": "PRODUCT003.jpg",
+    "image": "images/PRODUCT003.jpg",
     "stripe_link": "https://buy.stripe.com/test_placeholder",
     "tags": [
       "オーダーメイド",
