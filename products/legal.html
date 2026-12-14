@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>特定商取引法に基づく表記 | PRODUCTS FOR ONE by TukuriE</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F9F8F6;
+      --surface: #FFFFFF;
+      --surface-alt: #F1EFEA;
+      --text: #1C1C1C;
+      --text-muted: #6E6D6A;
+      --border: #E4E2DD;
+      --font-en: 'Inter', sans-serif;
+      --font-ja: 'Noto Sans JP', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ja);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(249, 248, 246, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand-logo {
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .brand-logo .main {
+      font-family: var(--font-en);
+      font-weight: 600;
+      font-size: 1.15rem;
+      letter-spacing: 0.12em;
+    }
+    .brand-logo .sub {
+      font-family: var(--font-en);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+    }
+    .back-link {
+      text-decoration: none;
+      color: var(--text);
+      font-family: var(--font-en);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+    }
+
+    /* Main Content */
+    .legal-container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 5rem 2rem 6rem;
+    }
+    .page-label {
+      font-family: var(--font-en);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .page-title {
+      font-size: 1.8rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      margin-bottom: 3rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Legal Table */
+    .legal-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .legal-table th,
+    .legal-table td {
+      padding: 1.4rem 1.8rem;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .legal-table th {
+      width: 28%;
+      font-weight: 500;
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+    .legal-table td {
+      color: var(--text-muted);
+    }
+    .legal-table td strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+    .legal-table ul {
+      margin-top: 0.5rem;
+      padding-left: 1.2rem;
+    }
+    .legal-table li {
+      margin-bottom: 0.3rem;
+    }
+
+    /* Privacy Policy Section */
+    .policy-section h2 {
+      font-size: 1.3rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .policy-section p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+    }
+    .policy-section h3 {
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin: 2rem 0 0.6rem;
+      color: var(--text);
+    }
+
+    footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    @media (max-width: 768px) {
+      .header-inner { padding: 1rem 1.2rem; }
+      .legal-container { padding: 3rem 1.2rem 4rem; }
+      .legal-table th,
+      .legal-table td {
+        display: block;
+        width: 100%;
+        padding: 1rem 1.2rem;
+      }
+      .legal-table th {
+        border-bottom: none;
+        padding-bottom: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="main">PRODUCTS FOR ONE</span>
+        <span class="sub">by TukuriE</span>
+      </a>
+      <a href="index.html" class="back-link">← TOP PAGE</a>
+    </div>
+  </header>
+
+  <main class="legal-container">
+    <span class="page-label">LEGAL INFORMATION</span>
+    <h1 class="page-title">特定商取引法に基づく表記</h1>
+
+    <table class="legal-table">
+      <tbody>
+        <tr>
+          <th>販売業者（運営主体）</th>
+          <td>
+            一般社団法人みかんの木（シェア工房 TukuriE）
+          </td>
+        </tr>
+        <tr>
+          <th>運営統括責任者</th>
+          <td>矢代 雄一</td>
+        </tr>
+        <tr>
+          <th>所在地</th>
+          <td>
+            〒292-1155<br>
+            千葉県君津市市宿375（シェア工房 TukuriE 内）
+          </td>
+        </tr>
+        <tr>
+          <th>電話番号</th>
+          <td>
+            【080-5750-6508】<br>
+            <small>※お電話でのサポートは行っておりません。お問い合わせは専用フォームまたはメールにてお願いいたします。</small>
+          </td>
+        </tr>
+        <tr>
+          <th>メールアドレス</th>
+          <td>【tukurie.share@gmail.com】</td>
+        </tr>
+        <tr>
+          <th>販売価格</th>
+          <td>各商品詳細ページに税込価格で表示しております。</td>
+        </tr>
+        <tr>
+          <th>商品代金以外の必要料金</th>
+          <td>
+            <ul>
+              <li><strong>配送料：</strong>全国一律 800円（税込） / 大型什器等の場合は商品ページに個別記載<br>
+              ※シェア工房 TukuriE（千葉県君津市）での店頭直接受け取りをご希望の場合は、送料はかかりません（0円）。</li>
+              <li><strong>消費税：</strong>商品価格に含まれております（内税表示）。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th>お支払い方法</th>
+          <td>
+            クレジットカード決済（Stripe決済システムを利用）<br>
+            <small>対応ブランド：Visa / Mastercard / American Express / JCB / Diners Club / Discover</small>
+          </td>
+        </tr>
+        <tr>
+          <th>代金の支払時期</th>
+          <td>ご注文時（Stripe決済完了時）にお支払いが確定いたします。</td>
+        </tr>
+        <tr>
+          <th>商品の引渡時期（納期）</th>
+          <td>
+            <ul>
+              <li><strong>標準商品（名入れ・カスタムなし）：</strong>ご注文確定後、通常 5〜10営業日以内に発送いたします。</li>
+              <li><strong>名入れ・セミカスタム商品：</strong>刻印データや仕様の確定後、通常 7〜14営業日以内に発送いたします。</li>
+              <li><strong>フルオーダーメイド商品：</strong>お見積もりおよび仕様確定時にご案内する納期に準じます。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th>返品・交換・キャンセルについて</th>
+          <td>
+            <strong>1. お客様都合による返品・キャンセル</strong><br>
+            当ブランドの商品は、ご注文を受けてから1点ずつ工房で製作・加工を行う受注生産品およびカスタム品が中心となります。そのため、<strong>決済完了後のお客様都合によるキャンセル、および名入れ・サイズ変更等のカスタマイズを施した商品の返品・交換は一切お受けできません。</strong><br><br>
+            <strong>2. 不良品・破損品・誤刻印の場合</strong><br>
+            品質管理には万全を期しておりますが、万が一「配送中の破損」「ご注文内容（確定した刻印データ）と異なる刻印・サイズ違い」がございました場合は、商品到着後<strong>7日以内</strong>にメールにてご連絡ください。送料当方負担にて速やかに良品と交換、または再製作いたします。<br><br>
+            <strong>3. 天然木・素材の特性に関するご注意（免責事項）</strong><br>
+            天然木材を使用している商品は、1点ごとに木目、色味、節（ふし）の有無、およびレーザー彫刻の焼き色の濃淡が異なります。これらは自然素材およびデジタルファブリケーション加工特有の風合いであり、不良品には該当いたしませんのであらかじめご了承ください。
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <section class="policy-section" id="privacy">
+      <span class="page-label">PRIVACY POLICY</span>
+      <h2>プライバシーポリシー（個人情報の取り扱い）</h2>
+      <p>
+        PRODUCTS FOR ONE by TukuriE（以下「当ブランド」）は、お客様の個人情報保護の重要性を強く認識し、以下の通り適切に取り扱います。
+      </p>
+
+      <h3>1. 個人情報の利用目的</h3>
+      <p>
+        お客様から取得した氏名、住所、電話番号、メールアドレス、および刻印用データ等の情報は、以下の目的でのみ利用いたします。<br>
+        ・ご注文商品の製作、名入れ加工、および発送のため<br>
+        ・ご注文内容や仕様確認に関するご連絡のため<br>
+        ・お問い合わせへの回答のため
+      </p>
+
+      <h3>2. 決済情報の安全性について</h3>
+      <p>
+        当ブランドのクレジットカード決済には、国際的なセキュリティ基準（PCI DSS）に準拠した「Stripe」を利用しております。お客様のクレジットカード情報はStripe社にて直接暗号化処理され、当ブランドのサーバーや管理画面には一切保存・保持されません。
+      </p>
+
+      <h3>3. 第三者への提供</h3>
+      <p>
+        法令に基づく場合、および商品の配送業務を委託する配送業者（ヤマト運輸・佐川急便・日本郵便等）へ必要な範囲で情報を共有する場合を除き、ご本人の同意なく第三者に個人情報を提供することはありません。
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div>© PRODUCTS FOR ONE / TukuriE. All Rights Reserved.</div>
+    <div>
+      <a href="index.html">TOPへ戻る</a>
+    </div>
+  </footer>
+
+</body>
+</html>

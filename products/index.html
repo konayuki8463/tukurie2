@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PRODUCTS FOR ONE by TukuriE | ひとりから、つくる。</title>
+  <meta name="description" content="大量のためではなく、ひとりから考える。千葉県君津市のシェア工房TukuriEから生まれる、小さなプロダクトブランド。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F9F8F6;
+      --surface: #FFFFFF;
+      --surface-alt: #F1EFEA;
+      --text: #1C1C1C;
+      --text-muted: #6E6D6A;
+      --border: #E4E2DD;
+      --accent: #2C3531;
+      --font-en: 'Inter', sans-serif;
+      --font-ja: 'Noto Sans JP', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ja);
+      line-height: 1.8;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(249, 248, 246, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand-logo {
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .brand-logo .main {
+      font-family: var(--font-en);
+      font-weight: 600;
+      font-size: 1.15rem;
+      letter-spacing: 0.12em;
+    }
+    .brand-logo .sub {
+      font-family: var(--font-en);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-family: var(--font-en);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      transition: opacity 0.2s;
+    }
+    nav a:hover { opacity: 0.6; }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 7rem 2rem 6rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-label {
+      font-family: var(--font-en);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+    .hero-title {
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      line-height: 1.35;
+      margin-bottom: 2.5rem;
+    }
+    .hero-lead {
+      max-width: 620px;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 2.1;
+    }
+
+    /* Common Section */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .section-title-en {
+      font-family: var(--font-en);
+      font-size: 1.5rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+    }
+    .section-title-ja {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Filter Buttons */
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      padding: 0.45rem 1rem;
+      font-family: var(--font-en);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 3rem 2rem;
+    }
+    .product-card {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-img-wrap {
+      aspect-ratio: 4 / 3;
+      background: var(--surface-alt);
+      overflow: hidden;
+      margin-bottom: 1.2rem;
+      position: relative;
+    }
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.04);
+    }
+    .product-code {
+      font-family: var(--font-en);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+    .product-name-en {
+      font-family: var(--font-en);
+      font-size: 1.05rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.15rem;
+    }
+    .product-name-ja {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
+    }
+    .product-summary {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+      flex-grow: 1;
+    }
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-en);
+      font-size: 0.9rem;
+    }
+    .tag-list {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 0.68rem;
+      padding: 0.15rem 0.5rem;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+
+    /* Philosophy & Story Grid */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .two-col-text h3 {
+      font-size: 1.35rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+    .two-col-text p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+    .feature-boxes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .feature-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+    }
+    .feature-box .num {
+      font-family: var(--font-en);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .feature-box h4 {
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+    .feature-box p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+      line-height: 1.6;
+    }
+
+    /* Custom Order Banner */
+    .custom-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .custom-box-content {
+      max-width: 650px;
+    }
+    .custom-box h3 {
+      font-size: 1.3rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    .custom-box p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .btn-outline {
+      display: inline-block;
+      padding: 1rem 2.2rem;
+      border: 1px solid var(--text);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .btn-outline:hover {
+      background: var(--text);
+      color: #fff;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 2rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 768px) {
+      .header-inner { padding: 1rem 1.2rem; }
+      nav ul { gap: 1rem; }
+      nav a { font-size: 0.72rem; }
+      .hero { padding: 4rem 1.2rem; }
+      .section { padding: 4rem 1.2rem; }
+      .two-col { grid-template-columns: 1fr; gap: 2rem; }
+      .custom-box { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="main">PRODUCTS FOR ONE</span>
+        <span class="sub">by TukuriE</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#products">PRODUCTS</a></li>
+          <li><a href="#about">ABOUT</a></li>
+          <li><a href="#story">STORY</a></li>
+          <li><a href="custom.html">CUSTOM</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <span class="hero-label">DIGITAL FABRICATION & WOODWORK</span>
+      <h1 class="hero-title">ひとりから、つくる。</h1>
+      <p class="hero-lead">
+        大量のためではなく、ひとりから考える。<br>
+        誰かのため、ではなく。あなたのために。<br><br>
+        「PRODUCTS FOR ONE」は、千葉県君津市のシェア工房TukuriEから生まれる小さなプロダクトブランドです。レーザーカッターや3Dプリンター、木工技術を掛け合わせ、ひとりの小さなニーズやアイデアを出発点にしたものづくりを行っています。
+      </p>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products" class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title-en">PRODUCTS</h2>
+          <p class="section-title-ja">プロダクト一覧</p>
+        </div>
+        <div class="filter-bar" id="filter-container">
+          <button class="filter-btn active" data-category="ALL">ALL</button>
+          <button class="filter-btn" data-category="SHOP">SHOP / B2B</button>
+          <button class="filter-btn" data-category="HOME">HOME / FAMILY</button>
+        </div>
+      </div>
+
+      <div class="product-grid" id="product-list">
+        <!-- JavaScriptで products.json から自動生成されます -->
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="two-col">
+        <div>
+          <h2 class="section-title-en">ABOUT</h2>
+          <p class="section-title-ja">PRODUCTS FOR ONE とは</p>
+        </div>
+        <div class="two-col-text">
+          <h3>「ONE」は数量ではなく、<br>出発点としての「ひとり」を意味します。</h3>
+          <p>
+            既製品を探しても「あと数センチ小さければ」「ここに屋号が入れば」と諦めてしまった経験はないでしょうか。従来の大量生産では切り捨てられてきた、個人の小さなこだわりや、小さなお店の固有の課題を解決するためにこのブランドは生まれました。
+          </p>
+          <div class="feature-boxes">
+            <div class="feature-box">
+              <span class="num">01 / STANDARD</span>
+              <h4>そのまま使える標準品</h4>
+              <p>工房での試作を重ね、機能性と素材の美しさを両立したオリジナルプロダクト。</p>
+            </div>
+            <div class="feature-box">
+              <span class="num">02 / SEMI-CUSTOM</span>
+              <h4>少しだけ変える</h4>
+              <p>名入れ刻印、QRコード印字、数ミリ単位のサイズ調整など、用途に合わせた柔軟な変更。</p>
+            </div>
+            <div class="feature-box">
+              <span class="num">03 / BESPOKE</span>
+              <h4>ゼロから形にする</h4>
+              <p>店舗什器や記念品など、あなたの頭の中にあるアイデアを対話しながら設計・製作。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY / TUKURIE -->
+    <section id="story" class="section">
+      <div class="two-col">
+        <div>
+          <h2 class="section-title-en">STORY</h2>
+          <p class="section-title-ja">シェア工房 TukuriE との関係</p>
+        </div>
+        <div class="two-col-text">
+          <h3>プロダクトの背景には、<br>いつでも開かれた「つくる場所」があります。</h3>
+          <p>
+            すべての商品は、千葉県君津市にあるデジタルファブリケーション＆木工のシェア工房「TukuriE（ツクリエ）」で企画・製作されています。CO2レーザーカッター、3Dプリンター、カッティングマシン、そして木工設備が並ぶ空間です。
+          </p>
+          <p>
+            私たちが目指しているのは、単に商品を販売することだけではありません。商品を手にした方が「自分でも何か作ってみたい」「自社の新しいグッズを工房で開発したい」と思ったとき、いつでも訪れることができる実体のあるプラットフォームとして機能しています。
+          </p>
+          <p style="margin-top: 2rem;">
+            <a href="https://tukurie.com" target="_blank" rel="noopener" class="btn-outline">シェア工房 TukuriE 公式サイトを見る →</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOM & CONTACT -->
+    <section id="custom" class="section" style="border-bottom: none;">
+      <div class="custom-box">
+        <div class="custom-box-content">
+          <span class="hero-label" style="margin-bottom: 0.5rem;">CUSTOM ORDER & COLLABORATION</span>
+          <h3>サイズ変更・名入れ・法人オーダーのご相談</h3>
+          <p>
+            掲載商品のサイズカスタマイズ、店舗ロゴの刻印相談、マルシェ什器の特注製作、地域事業者様との共同商品開発など、1点からお気軽にご相談ください。専用フォームまたはLINE公式アカウントより承っております。
+          </p>
+        </div>
+        <div>
+          <a href="custom.html" class="btn-outline">オーダー・お問い合わせフォームへ →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <strong>PRODUCTS FOR ONE by TukuriE</strong><br>
+      千葉県君津市市宿375（シェア工房 TukuriE 内）<br>
+      © PRODUCTS FOR ONE / TukuriE. All Rights Reserved.
+    </div>
+    <div class="footer-links">
+      <a href="#products">PRODUCTS</a>
+      <a href="#about">ABOUT</a>
+      <a href="custom.html">CUSTOM ORDER</a>
+      <a href="https://tukurie.com" target="_blank" rel="noopener">TukuriE Web</a>
+      <a href="legal.html">特定商取引法に基づく表記</a>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const listContainer = document.getElementById("product-list");
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      let allProducts = [];
+
+      try {
+        const res = await fetch("products.json");
+        allProducts = await res.json();
+        renderProducts(allProducts);
+      } catch (err) {
+        listContainer.innerHTML = "<p>商品データの読み込みに失敗しました。</p>";
+        console.error(err);
+      }
+
+      function renderProducts(products) {
+        listContainer.innerHTML = products.map(item => `
+          <a href="product.html?id=${item.id}" class="product-card">
+            <div class="product-img-wrap">
+              <img src="${item.image}" alt="${item.ja_name}" loading="lazy">
+            </div>
+            <span class="product-code">${item.code}</span>
+            <h3 class="product-name-en">${item.name}</h3>
+            <p class="product-name-ja">${item.ja_name}</p>
+            <p class="product-summary">${item.summary}</p>
+            <div class="product-meta">
+              <span>¥${item.price.toLocaleString()} <small style="font-size:0.7rem; color:#6E6D6A;">(税込)</small></span>
+              <div class="tag-list">
+                ${item.tags.slice(0, 2).map(t => `<span class="tag">${t}</span>`).join("")}
+              </div>
+            </div>
+          </a>
+        `).join("");
+      }
+
+      // カテゴリー絞り込み
+      filterBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const cat = btn.getAttribute("data-category");
+          if (cat === "ALL") {
+            renderProducts(allProducts);
+          } else {
+            const filtered = allProducts.filter(p => p.category.includes(cat));
+            renderProducts(filtered);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

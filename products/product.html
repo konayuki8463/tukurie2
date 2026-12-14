@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PRODUCT DETAIL | PRODUCTS FOR ONE by TukuriE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F9F8F6;
+      --surface: #FFFFFF;
+      --surface-alt: #F1EFEA;
+      --text: #1C1C1C;
+      --text-muted: #6E6D6A;
+      --border: #E4E2DD;
+      --font-en: 'Inter', sans-serif;
+      --font-ja: 'Noto Sans JP', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ja);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(249, 248, 246, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand-logo {
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .brand-logo .main {
+      font-family: var(--font-en);
+      font-weight: 600;
+      font-size: 1.15rem;
+      letter-spacing: 0.12em;
+    }
+    .brand-logo .sub {
+      font-family: var(--font-en);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+    }
+    .back-link {
+      text-decoration: none;
+      color: var(--text);
+      font-family: var(--font-en);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+    }
+
+    /* Product Detail Container */
+    .detail-container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 4rem 2rem 6rem;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .product-visual {
+      background: var(--surface-alt);
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      position: sticky;
+      top: 6rem;
+    }
+    .product-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-info .code {
+      font-family: var(--font-en);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+    .product-info h1 {
+      font-family: var(--font-en);
+      font-size: 1.8rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      line-height: 1.2;
+      margin-bottom: 0.3rem;
+    }
+    .product-info .ja-title {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+    .product-info .price {
+      font-family: var(--font-en);
+      font-size: 1.6rem;
+      font-weight: 500;
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .product-info .price small {
+      font-family: var(--font-ja);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .tags {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .tag {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.7rem;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+
+    .description {
+      font-size: 0.94rem;
+      color: var(--text);
+      white-space: pre-line;
+      margin-bottom: 2rem;
+    }
+
+    .spec-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .spec-box h3 {
+      font-family: var(--font-en);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
+    }
+    .spec-box ul {
+      list-style: none;
+      font-size: 0.85rem;
+    }
+    .spec-box li {
+      padding: 0.3rem 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .spec-box li:last-child { border-bottom: none; }
+
+    .custom-note {
+      background: var(--surface-alt);
+      padding: 1.2rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    /* Purchase Buttons */
+    .action-area {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .btn-buy {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--text);
+      color: #fff;
+      text-decoration: none;
+      padding: 1.15rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      transition: opacity 0.2s;
+    }
+    .btn-buy:hover { opacity: 0.85; }
+
+    .btn-custom {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: transparent;
+      border: 1px solid var(--text);
+      color: var(--text);
+      text-decoration: none;
+      padding: 0.95rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      transition: all 0.2s;
+    }
+    .btn-custom:hover {
+      background: var(--surface-alt);
+    }
+
+    .tukurie-badge {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    footer a { color: var(--text-muted); text-decoration: none; }
+
+    @media (max-width: 768px) {
+      .detail-container {
+        grid-template-columns: 1fr;
+        padding: 2rem 1.2rem 4rem;
+        gap: 2rem;
+      }
+      .product-visual { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="main">PRODUCTS FOR ONE</span>
+        <span class="sub">by TukuriE</span>
+      </a>
+      <a href="index.html#products" class="back-link">← ALL PRODUCTS</a>
+    </div>
+  </header>
+
+  <main class="detail-container" id="detail-root">
+    <div class="product-visual">
+      <img id="p-image" src="" alt="">
+    </div>
+
+    <div class="product-info">
+      <span class="code" id="p-code"></span>
+      <h1 id="p-name"></h1>
+      <p class="ja-title" id="p-ja-name"></p>
+      
+      <div class="price">
+        <span id="p-price"></span> <small>（税込・送料別 / 工房受取は送料無料）</small>
+      </div>
+
+      <div class="tags" id="p-tags"></div>
+
+      <div class="description" id="p-desc"></div>
+
+      <div class="spec-box">
+        <h3>SPECIFICATION / 仕様</h3>
+        <ul id="p-specs"></ul>
+      </div>
+
+      <div class="custom-note" id="p-custom-note"></div>
+
+      <div class="action-area">
+        <a id="p-stripe-link" href="#" target="_blank" rel="noopener" class="btn-buy">
+          購入手続きへ進む（Stripe決済）
+        </a>
+        <a id="p-custom-link" href="custom.html" class="btn-custom">
+          サイズ変更・特注仕様を相談する
+        </a>
+      </div>
+
+      <div class="tukurie-badge">
+        <strong>Crafted at TukuriE (Kimitsu, Chiba)</strong><br>
+        このプロダクトは千葉県君津市のシェア工房「TukuriE」にて、1点ずつ加工・仕上げを行っています。工房での直接受け取り（送料無料）や、ご自身での製作体験も可能です。
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div>© PRODUCTS FOR ONE / TukuriE. All Rights Reserved.</div>
+    <div><a href="legal.html">特定商取引法に基づく表記</a></div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const params = new URLSearchParams(window.location.search);
+      const productId = params.get("id");
+
+      if (!productId) {
+        window.location.href = "index.html";
+        return;
+      }
+
+      try {
+        const res = await fetch("products.json");
+        const products = await res.json();
+        const item = products.find(p => p.id === productId);
+
+        if (!item) {
+          document.getElementById("detail-root").innerHTML = "<p>指定された商品が見つかりませんでした。<a href='index.html'>一覧へ戻る</a></p>";
+          return;
+        }
+
+        document.title = `${item.ja_name} (${item.name}) | PRODUCTS FOR ONE by TukuriE`;
+        document.getElementById("p-image").src = item.image;
+        document.getElementById("p-image").alt = item.ja_name;
+        document.getElementById("p-code").textContent = `${item.code} — ${item.category}`;
+        document.getElementById("p-name").textContent = item.name;
+        document.getElementById("p-ja-name").textContent = item.ja_name;
+        document.getElementById("p-price").textContent = `¥${item.price.toLocaleString()}`;
+        document.getElementById("p-desc").textContent = item.description;
+        document.getElementById("p-custom-note").textContent = "💡 " + item.customization_note;
+        document.getElementById("p-stripe-link").href = item.stripe_link;
+        document.getElementById("p-custom-link").href = `custom.html?product=${item.id}`;
+
+        // タグ生成
+        document.getElementById("p-tags").innerHTML = item.tags
+          .map(t => `<span class="tag">${t}</span>`).join("");
+
+        // スペック生成
+        document.getElementById("p-specs").innerHTML = item.specs
+          .map(s => `<li>${s}</li>`).join("");
+
+      } catch (err) {
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+</html>
